@@ -1,3 +1,4 @@
+cd /backend
 # Add your API key
 cp ../.env.example .env
 notepad .env                       # Windows
