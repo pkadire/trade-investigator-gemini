@@ -1,60 +1,3 @@
-# Trade Investigator — Gemini Guard Rails Agent
-
-AI-powered trade status lookup with guard rails — powered by **Google Gemini 1.5 Flash (free tier)**.
-
----
-
-## What changed from the Claude version?
-
-Only 4 lines in `backend/main.py` changed. Everything else — guard rails logic, system prompt, trade lookup, frontend — is identical.
-
-| | Claude version | Gemini version |
-|---|---|---|
-| Library | `anthropic` | `google-generativeai` |
-| API key env var | `ANTHROPIC_API_KEY` | `GOOGLE_API_KEY` |
-| Client setup | `Anthropic()` | `genai.configure(api_key=...)` |
-| API call | `client.messages.create(...)` | `model.generate_content(...)` |
-| Cost | Pay per use | **Free tier (1500 req/day)** |
-
----
-
-## Free tier limits (Gemini 1.5 Flash)
-
-| Limit | Value |
-|---|---|
-| Requests per day | 1,500 |
-| Requests per minute | 15 |
-| No credit card needed | Yes |
-
-1,500 requests/day is more than enough for demos and development.
-
----
-
-## Quick Start
-
-### Prerequisites
-- Python 3.11+
-- Node.js 18+
-- A free Google Gemini API key (no credit card)
-
-### 1. Get your free Gemini API key
-1. Go to **https://aistudio.google.com/app/apikey**
-2. Sign in with your Google account
-3. Click **"Create API key"**
-4. Copy the key (starts with `AIza...`)
-
-### 2. Clone / unzip and set up backend
-```bash
-cd trade-investigator-gemini/backend
-
-# Create virtual environment
-python -m venv .venv
-source .venv/Scripts/activate     # Git Bash on Windows
-# source .venv/bin/activate        # Mac / Linux
-
-# Install dependencies
-pip install -r requirements.txt
-
 # Add your API key
 cp ../.env.example .env
 notepad .env                       # Windows
@@ -82,8 +25,8 @@ Open **http://localhost:3000** — done!
 trade-investigator-gemini/
 ├── backend/
 │   ├── main.py            # FastAPI + Gemini guard rails
-│   └── requirements.txt   # google-generativeai instead of anthropic
-├── frontend/              # React UI — zero changes from Claude version
+│   └── requirements.txt   # google-generativeai
+├── frontend/              # React UI
 │   ├── src/
 │   │   ├── App.jsx
 │   │   └── main.jsx
@@ -130,6 +73,3 @@ trade-investigator-gemini/
 ```
 
 ---
-
-## License
-MIT
